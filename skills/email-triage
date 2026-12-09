@@ -1,0 +1,39 @@
+---
+name: email-triage
+description: Review incoming emails, summarize key asks, assess urgency and priority levels, and recommend next actions. USE FOR: review emails, triage inbox, assess email priority, prioritize messages, summarize email thread.
+---
+
+# Email Review & Priority Triage
+
+Review one or more emails (pasted text, `.eml`/`.md` files, or connected MCP/WorkIQ context) and classify them by priority and required action.
+
+## Priority Rubric
+
+Classify every email into one of four tiers:
+
+* **P0 — Urgent / Blocker:** Production incidents, executive escalations, security alerts, or hard deadlines due within 24 hours.
+* **P1 — High Priority:** Direct questions from teammates, client requests, approval bottlenecks, or deadlines within 2–3 days.
+* **P2 — Normal / Informational:** Routine project updates, scheduling requests, or non-blocking feedback.
+* **P3 — Low / FYI:** Newsletters, automated notifications, CC-only threads with no direct ask.
+
+## Review Workflow
+
+1. **Extract metadata:** Identify sender, role/relationship (if known), subject, and explicit deadlines.
+2. **Summarize the ask:** Condense the core request or update into 1–2 plain sentences.
+3. **Assign priority:** Apply the Priority Rubric above and state the reason in one short phrase.
+4. **Recommend next step:** Suggest one concrete action (`Reply now`, `Delegate to [Person]`, `Schedule task`, or `Archive`).
+5. **Draft response (P0/P1 only):** If the email is P0 or P1 and requires a reply, generate a concise draft response for human review.
+
+## Output Format
+
+Present results in a summary table sorted from highest to lowest priority, followed by any P0/P1 draft replies:
+
+| Priority | Sender | Subject | Core Ask / Summary | Deadline | Recommended Action |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **P0** | ... | ... | ... | ... | ... |
+
+## Important Rules
+
+* Never send emails automatically; only output drafts for manual review.
+* Flag ambiguous deadlines or missing context clearly instead of guessing.
+* Keep summaries strictly factual and grounded in the provided email text.
